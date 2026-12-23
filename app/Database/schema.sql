@@ -1,0 +1,29 @@
+CREATE TABLE mt_roles (
+ id INT PRIMARY KEY,
+ name VARCHAR(20) UNIQUE NOT NULL
+) ENGINE=InnoDB;
+INSERT INTO mt_roles VALUES (1,'admin'),(2,'customer');
+CREATE TABLE mt_users (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ role_id INT NOT NULL,
+ name VARCHAR(100) NOT NULL,
+ email VARCHAR(190) UNIQUE NOT NULL,
+ password VARCHAR(255) NOT NULL,
+ FOREIGN KEY (role_id) REFERENCES mt_roles(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE mt_videos (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ title VARCHAR(150) NOT NULL,
+ filename VARCHAR(100) UNIQUE NOT NULL,
+ mime VARCHAR(40) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE mt_requests (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ customer_id INT NOT NULL,
+ video_id INT NOT NULL,
+ requested_at BIGINT NOT NULL,
+ expires_at BIGINT NULL,
+ UNIQUE(customer_id,video_id),
+ FOREIGN KEY (customer_id) REFERENCES mt_users(id) ON DELETE CASCADE,
+ FOREIGN KEY (video_id) REFERENCES mt_videos(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
