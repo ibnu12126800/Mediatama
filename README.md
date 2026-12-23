@@ -29,7 +29,3 @@ Pada lingkungan Podman FLMP, gunakan `app.baseURL = 'http://localhost:8081/Media
 - Video tersimpan di writable/uploads. Endpoint tonton memeriksa sesi dan waktu server. Data yang sudah diterima perangkat dapat disalin. Sistem ini tidak menyediakan DRM.
 - Durasi mulai saat admin menyetujui. Waktu tampil dalam WIB. Muat ulang halaman customer setelah persetujuan. Penggantian file menghapus izin lama. Pengubahan judul mempertahankan izin.
 - Hindari memasukkan .env, file unggahan, sesi, dan data customer nyata ke repositori.
-
-## Uji integrasi
-
-Gunakan lingkungan lokal Podman, Python 3 dengan requests, dan video WebM pendek. Jalankan `python3 tests/video_access.py contoh.webm` lalu masukkan kata sandi admin. Tes membuat data sementara, memeriksa hak akses dan HTTP Range, menunggu 61 detik, meminta ulang, lalu menghapus data uji.
